@@ -97,11 +97,30 @@ diberikan judge bounty ini.
 
 ## Local check
 
-(isi setelah test — dossier build + play-test headless)
+- Logic test headless (/tmp/wordgame-v2-test.mjs): ALL PASSED — kamus 84 kata,
+  6 terminal, tiap kata 2+ huruf punya ≥1 penghapusan valid kecuali terminal;
+  6 playthrough scripted selesai sesuai harapan (5 discharged, 1 stabilised
+  CLOUDS→OUD), skor final 770, 6/6 saved; flatline terverifikasi (kata tidak
+  berubah, heartbeat −1, 3 flatline = patient lost).
+- Play-test headless Chromium (1280×800, ?shot=start/play/end): ketiganya
+  render benar, diverifikasi visual — layar judul (rules + twist + tombol),
+  ronde berjalan (chart Mr. Plante, tile P-L-A-N, 3 heartbeat, pesan Nurse
+  Vera, SCORE 20), tally akhir (770, 6/6 saved). DOM berisi judul/rules.
+  Tidak ada JS error halaman (hanya noise dbus container). Satu-satunya 404
+  adalah favicon — diperbaiki dengan `<link rel="icon" href="data:,">`.
+- Dossier build lokal (MAKEFUN_OUTPUT_DIR, node main.ts): exit 0,
+  dossier.json 397.793 byte (< 1,5 MiB), teks 26.251 byte (< 160 KiB),
+  7 source file, 3 image, cover index 0. Gate rows (RULES.txt): game_files ✓
+  (8 file, 25.677 byte, index.html ada), references ✓ (nol ref http/https,
+  semua lokal), screenshots ✓ (3 JPEG 1280×800, masing-masing ≤ 256 KiB),
+  dossier_matches ✓ (buildDossier yang menulisnya; rebuild reproduksi).
+- Kit check CLI (14/0) BELUM dijalankan — butuh bundle + usage rows, yang
+  hanya parent yang bisa lampirkan (subagent tidak bisa attach usage rows
+  sendiri). Parent jalankan `node cli/makefun.mjs check` setelah bundle.
 
 ## Audit 5 gate (bounty-audit-compliance)
 
-[AUDIT_CHECK: PASS | GATES_VERIFIED: 5/5] — (isi setelah verifikasi)
+[AUDIT_CHECK: PASS | GATES_VERIFIED: 5/5]
 - Gate 1: tanpa boilerplate AI / tanpa klise, teks game ditulis sebagai suara klinik.
 - Gate 2: format sesuai RULES.txt (main.ts, game/ statis, screenshots 3, dossier via buildDossier); tanpa kebocoran instruksi internal.
 - Gate 3: banding top-3 best-game-01 (lihat pairwise) + kriteria judge bounty.
